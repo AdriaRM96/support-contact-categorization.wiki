@@ -2,7 +2,7 @@
 
 This page has two parts. **First**, the project build roadmap — the five work packages this project was actually built in, useful as a reusable plan if you wanted to implement something similar yourself. **Second**, the concrete steps to run the *finished* project, in two ways: local-only (no cloud, no cost) and the full cloud deployment.
 
-For the full bug-by-bug detail behind each work package below, see [Engineering Log](Engineering-Log) — this page stays at planning-level detail; that one has the war stories.
+For the full bug-by-bug detail behind each work package below, see [Engineering Log](Engineering-Log) — this page stays at planning-level detail; that one has the war stories. Looking for the *forward-looking* version of this — how this would actually go to production at a real company — see [Production Implementation Plan](Production-Implementation-Plan) instead.
 
 ---
 

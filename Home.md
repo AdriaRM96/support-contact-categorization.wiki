@@ -4,7 +4,8 @@ Extended documentation for the [support-contact-categorization](https://github.c
 
 ## Pages
 
-- **[Roadmap](Roadmap)** — two complete implementation paths (local-only, and the full cloud/Gemini deployment), step by step
+- **[Roadmap](Roadmap)** — the work packages this project was actually built in, plus two complete implementation paths (local-only, and the full cloud/Gemini deployment), step by step
+- **[Production Implementation Plan](Production-Implementation-Plan)** — a forward-looking proposal: how this would actually go from prototype to production at NovaCart (charter, timeline, RACI, risk register, budget, governance) — different from Roadmap, which documents this portfolio exercise, not a real rollout
 - **[Design Decisions](Design-Decisions)** — the *why* behind the taxonomy, the hybrid router, the two-stage disagreement tracking, and the MECE framework discussion
 - **[FAQ](FAQ)** — an extensive what/why/how Q&A covering the project end to end
 - **[Engineering Log](Engineering-Log)** — chronological record of every notable bug found and decision made while building this
