@@ -32,6 +32,10 @@ Partway through a second dataset, a brand-new category ("Express shipping reques
 
 The headline 98.3%/98.7% is on the full held-out set, most of which is "easy" — clean, single-category tickets. On the subset of tickets specifically built to be hard (drift cases, ambiguous cases), accuracy drops to 92.5% and 80.0% respectively. On inspection, several of the "wrong" predictions on hard cases actually look like label noise in the synthetic drift generator rather than genuine model errors — the drift target category is picked semi-randomly without checking it's a coherent match for the grafted text. See `outputs/gemini_holdout_detailed_predictions.csv` for every held-out ticket's text, true label, prediction, confidence, and reasoning.
 
+## Do these accuracy numbers tell me how well this would work on real tickets?
+
+No — they're a fair comparison between approaches, on a dataset built for that comparison, not an estimate of production accuracy. Two specific limitations worth naming: the dataset can't fully simulate real linguistic messiness (code-switching, sarcasm), and every classifier here assumes one category per ticket, which doesn't hold for tickets that genuinely raise two distinct issues at once. See the README's note on this, and the [Production Implementation Plan](Production-Implementation-Plan)'s risk register ("real data messier than synthetic") for how a real rollout would need to validate this before trusting any number from this repo.
+
 ## How much did the cloud deployment actually cost?
 
 ≈$1.41 total for the entire deploy → live simulation → teardown cycle, pulled from real Cloud Monitoring metrics (exact token counts), not estimated. See `docs/cost_breakdown.md` for the full real-vs-estimated breakdown and why actual came in higher than the pre-deployment estimate (more debugging/fix re-runs than planned, not underestimated per-call cost).
@@ -42,7 +46,7 @@ Not because per-call pricing was underestimated — because three real bugs (wro
 
 ## Does this project use a real Zendesk connection?
 
-No. `infra/simulate_tickets.py` plays that role — it replays the synthetic ticket batch against the deployed Cloud Run endpoints one at a time, with a delay between tickets, so it looks like a believable live stream for demo purposes.
+No. `infra/simulate_tickets.py` plays that role — it replays the synthetic ticket batch against the deployed Cloud Run endpoints one at a time, with a delay between tickets, so it looks like a believable live stream for demo purposes. See the README's "What this deliberately doesn't solve" section for what a real webhook integration would actually need beyond this (retries, reopened/reassigned tickets, guaranteeing the category reaches the agent) that this simulation skips.
 
 ## Is the cloud infrastructure meant to run continuously?
 
